@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { ProductDetail } from "@/lib/shopify/products";
+import { useCart } from "@/components/cart/CartProvider";
 
 type Props = { product: ProductDetail };
 
@@ -13,6 +14,7 @@ export function ProductForm({ product }: Props) {
   const [selected, setSelected] = useState<Record<string, string>>(
     Object.fromEntries(first.selectedOptions.map((o) => [o.name, o.value])),
   );
+  const { addItem, isPending } = useCart();
 
   // A variante que corresponde a todas as escolhas atuais
   const variant = product.variants.find((v) =>
@@ -30,7 +32,13 @@ export function ProductForm({ product }: Props) {
     );
 
   return (
-    <form onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-6">
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (variant?.availableForSale) addItem(variant.id);
+      }}
+      className="flex flex-col gap-6"
+    >
       {product.options.map((option) =>
         option.values.length > 1 ? (
           <fieldset key={option.name}>
@@ -70,13 +78,16 @@ export function ProductForm({ product }: Props) {
         ),
       )}
 
-      {/* Desativado por enquanto: a ligação com o carrinho vem no próximo passo */}
       <button
         type="submit"
-        disabled
-        className="inline-flex min-h-14 items-center justify-center rounded-full bg-ink px-8 font-mono text-label uppercase tracking-widest text-bone disabled:cursor-not-allowed disabled:opacity-50"
+        disabled={!variant?.availableForSale || isPending}
+        className="inline-flex min-h-14 items-center justify-center rounded-full bg-ink px-8 font-mono text-label uppercase tracking-widest text-bone transition-colors hover:bg-moss disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {variant?.availableForSale ? "Adicionar à sacola" : "Esgotado"}
+        {!variant?.availableForSale
+          ? "Esgotado"
+          : isPending
+            ? "Adicionando…"
+            : "Adicionar ao carrinho"}
       </button>
 
       <p className="font-mono text-label uppercase tracking-widest text-muted">

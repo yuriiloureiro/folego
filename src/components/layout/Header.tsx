@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { navLinks } from "@/lib/nav";
 import { MobileMenu } from "./MobileMenu";
+import { CartButton } from "@/components/cart/CartButton";
 
 export function Header() {
   return (
@@ -42,14 +43,7 @@ export function Header() {
           >
             Busca
           </Link>
-          {/* Contador fixo por enquanto; a lógica do carrinho vem depois */}
-          <button
-            type="button"
-            aria-label="Abrir carrinho, 0 itens"
-            className="inline-flex min-h-11 min-w-11 items-center justify-end font-mono text-label uppercase tracking-widest"
-          >
-            Carrinho (0)
-          </button>
+          <CartButton />
         </div>
       </div>
     </header>

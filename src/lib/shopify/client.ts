@@ -22,12 +22,15 @@ type FetchOptions = {
   variables?: Record<string, unknown>;
   /** Segundos que o Next guarda a resposta antes de buscar de novo */
   revalidate?: number;
+  /** true = nunca guardar a resposta (usado no carrinho) */
+  noStore?: boolean;
 };
 
 export async function shopifyFetch<T>({
   query,
   variables,
   revalidate = 300,
+  noStore = false,
 }: FetchOptions): Promise<T> {
   const { domain, version, token } = getConfig();
 
@@ -39,7 +42,7 @@ export async function shopifyFetch<T>({
       "Shopify-Storefront-Private-Token": token,
     },
     body: JSON.stringify({ query, variables }),
-    next: { revalidate },
+    ...(noStore ? { cache: "no-store" as const } : { next: { revalidate } }),
   });
 
   if (!res.ok) {
