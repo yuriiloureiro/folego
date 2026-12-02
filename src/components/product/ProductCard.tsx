@@ -6,9 +6,14 @@ import type { ProductSummary } from "@/lib/shopify/products";
 type Props = {
   product: ProductSummary;
   index: number;
+  sizes?: string;
 };
 
-export function ProductCard({ product, index }: Props) {
+export function ProductCard({
+  product,
+  index,
+  sizes = "(min-width: 1024px) 22vw, (min-width: 768px) 28vw, 72vw",
+}: Props) {
   const { amount, currencyCode } = product.priceRange.minVariantPrice;
   const compareAmount = product.compareAtPriceRange.minVariantPrice.amount;
   const onSale = Number(compareAmount) > Number(amount);
@@ -25,7 +30,7 @@ export function ProductCard({ product, index }: Props) {
             src={product.featuredImage.url}
             alt={product.featuredImage.altText ?? product.title}
             fill
-            sizes="(min-width: 1024px) 22vw, (min-width: 768px) 28vw, 72vw"
+            sizes={sizes}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
@@ -45,7 +50,7 @@ export function ProductCard({ product, index }: Props) {
         ) : null}
       </div>
 
-      <div className="mt-3 flex items-baseline justify-between gap-4">
+      <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
         <h3 className="font-display text-xl tracking-tight">{product.title}</h3>
         <p className="shrink-0 font-mono text-label">
           {onSale ? (
