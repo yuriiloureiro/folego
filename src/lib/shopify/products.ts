@@ -6,7 +6,16 @@ export type ProductSummary = {
   title: string;
   productType: string;
   availableForSale: boolean;
+  featuredImage: {
+    url: string;
+    altText: string | null;
+    width: number;
+    height: number;
+  } | null;
   priceRange: {
+    minVariantPrice: { amount: string; currencyCode: string };
+  };
+  compareAtPriceRange: {
     minVariantPrice: { amount: string; currencyCode: string };
   };
 };
@@ -20,7 +29,19 @@ const PRODUCTS_QUERY = `#graphql
         title
         productType
         availableForSale
+        featuredImage {
+          url
+          altText
+          width
+          height
+        }
         priceRange {
+          minVariantPrice {
+            amount
+            currencyCode
+          }
+        }
+        compareAtPriceRange {
           minVariantPrice {
             amount
             currencyCode
