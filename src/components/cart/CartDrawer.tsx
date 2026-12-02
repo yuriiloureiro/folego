@@ -1,5 +1,7 @@
+// src/components/cart/CartDrawer.tsx
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { formatPrice } from "@/lib/format";
@@ -75,7 +77,7 @@ export function CartDrawer() {
             }`}
           >
             {lines.map((line) => {
-              const { product, selectedOptions } = line.merchandise;
+              const { product, selectedOptions, image } = line.merchandise;
               // Produtos sem variações têm a opção "Default Title": não mostramos
               const options = selectedOptions
                 .filter((o) => o.value !== "Default Title")
@@ -84,12 +86,25 @@ export function CartDrawer() {
 
               return (
                 <li key={line.id} className="flex gap-4 py-5">
-                  {/* Placeholder até as fotos reais entrarem */}
-                  <div
-                    aria-hidden="true"
-                    className="flex aspect-[3/4] w-20 shrink-0 items-end bg-stone/30 p-2 font-mono text-label"
-                  >
-                    {product.title.charAt(0)}
+                  {/* Foto do item; sem foto, cai no quadradinho com a inicial */}
+                  <div className="relative aspect-square w-20 shrink-0">
+                    {image ? (
+                      <Image
+                        src={image.url}
+                        // Decorativa: o nome do produto já está escrito ao lado
+                        alt=""
+                        fill
+                        sizes="80px"
+                        className="object-contain"
+                      />
+                    ) : (
+                      <div
+                        aria-hidden="true"
+                        className="flex h-full w-full items-end bg-stone/30 p-2 font-mono text-label"
+                      >
+                        {product.title.charAt(0)}
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex min-w-0 flex-1 flex-col gap-3">
