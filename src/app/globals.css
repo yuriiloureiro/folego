@@ -91,3 +91,24 @@ body:has(dialog[open]) {
     font-weight: 700;
   }
 }
+
+/* Faixa de manifesto: rola sem parar, pausa ao passar o mouse ou focar */
+.marquee {
+  animation: marquee 30s linear infinite;
+}
+.marquee:hover,
+.marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
