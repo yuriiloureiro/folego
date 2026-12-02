@@ -8,8 +8,12 @@ type Props = {
 };
 
 export function ProductGallery({ images, title, number }: Props) {
+  // Base dos itens: no mobile é um carrossel; no desktop, uma grade de 2 colunas
   const itemClass =
-    "relative aspect-[4/5] w-[88vw] shrink-0 snap-center overflow-hidden bg-ink/[0.06] md:w-auto";
+    "relative aspect-[4/5] w-[88vw] shrink-0 snap-center overflow-hidden md:w-auto";
+
+  // A 1ª foto (packshot) ocupa a largura toda e aparece inteira
+  const firstClass = `${itemClass} md:col-span-2 md:aspect-[5/4]`;
 
   return (
     <ul
@@ -18,14 +22,24 @@ export function ProductGallery({ images, title, number }: Props) {
     >
       {images.length > 0
         ? images.map((image, i) => (
-            <li key={image.url} className={itemClass}>
+            <li
+              key={image.url}
+              // Só as fotos de estúdio com fundo osso ficam sem cor de fundo;
+              // as demais ganham um cinza suave enquanto carregam
+              className={`${i === 0 ? firstClass : `${itemClass} bg-ink/[0.06]`}`}
+            >
               <Image
                 src={image.url}
                 alt={image.altText ?? title}
                 fill
                 priority={i === 0}
-                sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 88vw"
-                className="object-cover"
+                sizes={
+                  i === 0
+                    ? "(min-width: 768px) 55vw, 88vw"
+                    : "(min-width: 768px) 28vw, 88vw"
+                }
+                // Packshot: inteiro, sem cortar. Ambientadas: preenchem o quadro
+                className={i === 0 ? "object-contain" : "object-cover"}
               />
             </li>
           ))
@@ -34,7 +48,7 @@ export function ProductGallery({ images, title, number }: Props) {
             <li
               key={i}
               aria-hidden
-              className={`${itemClass} grid place-items-center`}
+              className={`${itemClass} grid place-items-center bg-ink/[0.06]`}
             >
               <span className="font-display text-[8rem] font-light text-ink/10">
                 {number}

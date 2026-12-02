@@ -1,3 +1,4 @@
+// src/components/product/ProductCard.tsx
 import Image from "next/image";
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
@@ -24,14 +25,20 @@ export function ProductCard({
 
   return (
     <Link href={`/produto/${product.handle}`} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden bg-ink/[0.06]">
+      {/* O cinza só aparece quando o produto ainda não tem foto */}
+      <div
+        className={`relative aspect-[4/5] overflow-hidden ${
+          product.featuredImage ? "" : "bg-ink/[0.06]"
+        }`}
+      >
         {product.featuredImage ? (
           <Image
             src={product.featuredImage.url}
             alt={product.featuredImage.altText ?? product.title}
             fill
             sizes={sizes}
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            // contain: a peça aparece inteira, sem cortar mangas e laterais
+            className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
           // Espaço reservado enquanto o produto não tem foto
