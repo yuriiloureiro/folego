@@ -67,3 +67,8 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Trava o scroll da página enquanto o menu do celular está aberto */
+body:has(dialog[open]) {
+  overflow: hidden;
+}

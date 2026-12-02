@@ -6,6 +6,7 @@ import {
   Geist_Mono,
 } from "next/font/google";
 import "./globals.css";
+import { Header } from "@/components/layout/Header";
 
 // next/font baixa e hospeda as fontes no próprio site (sem pedir ao Google em cada visita)
 const display = Bricolage_Grotesque({
@@ -59,7 +60,17 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {/* Atalho para quem navega por teclado pular o menu */}
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-bone"
+        >
+          Pular para o conteúdo
+        </a>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }

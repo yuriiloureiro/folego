@@ -1,6 +1,9 @@
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-5xl flex-col justify-center gap-8 px-6 py-16">
+    <main
+      id="conteudo"
+      className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-5xl flex-col justify-center gap-8 px-6 py-16"
+    >
       <p className="font-mono text-label uppercase tracking-widest text-muted">
         ( Teste de base )
       </p>
