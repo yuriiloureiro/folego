@@ -129,3 +129,8 @@ body:has(dialog[open]) {
     animation: none;
   }
 }
+
+/* No rodapé escuro, o anel de foco usa a cor do texto (osso) */
+.site-footer :focus-visible {
+  outline-color: currentColor;
+}
