@@ -3,6 +3,7 @@ import { Manifesto } from "@/components/sections/Manifesto";
 import { NewArrivals } from "@/components/sections/NewArrivals";
 import PorMovimento from "@/components/sections/PorMovimento";
 import ManifestoReveal from "@/components/sections/ManifestoReveal";
+import { PausaRespiro } from "@/components/sections/PausaRespiro";
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
       <Manifesto />
       <NewArrivals />
       <PorMovimento />
+      <PausaRespiro />
       <ManifestoReveal />
     </main>
   );
