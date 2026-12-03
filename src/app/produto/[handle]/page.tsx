@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductForm } from "@/components/product/ProductForm";
 import { ProductGallery } from "@/components/product/ProductGallery";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { formatPrice } from "@/lib/format";
 import { getProduct, getProducts } from "@/lib/shopify/products";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ handle: string }> };
 
@@ -19,12 +21,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct(handle);
   if (!product) return {};
 
+  const image = product.featuredImage;
+
   return {
     title: product.title,
     description: product.seo.description ?? product.description.slice(0, 155),
+    alternates: { canonical: `/produto/${handle}` },
     openGraph: {
-      images: product.featuredImage ? [product.featuredImage.url] : undefined,
+      type: "website",
+      locale: "pt_BR",
+      siteName: SITE_NAME,
+      url: `/produto/${handle}`,
+      images: image
+        ? [
+            {
+              url: image.url,
+              width: image.width,
+              height: image.height,
+              alt: image.altText ?? product.title,
+            },
+          ]
+        : undefined,
     },
+    // A foto do produto é quadrada, então o cartão "summary" fica melhor que o largo
+    twitter: { card: "summary", images: image ? [image.url] : undefined },
   };
 }
 
@@ -65,22 +85,50 @@ export default async function ProductPage({ params }: Props) {
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase();
 
-  // Dados estruturados para o Google entender o produto
+  // Dados estruturados para o Google entender o produto e o caminho até ele
+  const url = `${SITE_URL}/produto/${product.handle}`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.title,
-    description: product.description,
-    brand: { "@type": "Brand", name: "Fôlego" },
-    image: product.images.map((image) => image.url),
-    offers: {
-      "@type": "Offer",
-      priceCurrency: currencyCode,
-      price: amount,
-      availability: product.availableForSale
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-    },
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": `${url}#produto`,
+        name: product.title,
+        description: product.description,
+        url,
+        category: product.productType,
+        brand: { "@type": "Brand", name: SITE_NAME },
+        image: product.images.map((image) => image.url),
+        offers: {
+          "@type": "Offer",
+          url,
+          priceCurrency: currencyCode,
+          price: amount,
+          itemCondition: "https://schema.org/NewCondition",
+          availability: product.availableForSale
+            ? "https://schema.org/InStock"
+            : "https://schema.org/OutOfStock",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Loja",
+            item: `${SITE_URL}/loja`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: product.productType,
+            item: `${SITE_URL}/loja?categoria=${categorySlug}`,
+          },
+          { "@type": "ListItem", position: 3, name: product.title },
+        ],
+      },
+    ],
   };
 
   return (
@@ -169,13 +217,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </div>
 
-      <script
-        type="application/ld+json"
-        // O replace evita que um "<" dentro do texto feche a tag antes da hora
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
     </main>
   );
 }

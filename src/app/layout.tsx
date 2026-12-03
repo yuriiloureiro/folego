@@ -12,6 +12,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Footer } from "@/components/layout/Footer";
 // junto dos outros imports
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 // next/font baixa e hospeda as fontes no próprio site (sem pedir ao Google em cada visita)
 const display = Bricolage_Grotesque({
@@ -45,12 +46,23 @@ const mono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // Transforma os endereços relativos em absolutos (canonical, imagens de compartilhamento)
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Fôlego | Movimento com respiro",
     template: "%s | Fôlego",
   },
   description:
     "Roupas de corrida e bem-estar para o intervalo entre o esforço e o descanso. Projeto de portfólio.",
+  applicationName: SITE_NAME,
+  // "./" faz cada página apontar para o próprio endereço, sem os parâmetros (?categoria=...)
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: SITE_NAME,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
