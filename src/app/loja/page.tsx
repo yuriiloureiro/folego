@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ProductCard } from "@/components/product/ProductCard";
 import { getProducts, type ProductSummary } from "@/lib/shopify/products";
 
@@ -45,7 +46,8 @@ function buildHref(categoria: string, ordem: string) {
   return query ? `/loja?${query}` : "/loja";
 }
 
-export default async function LojaPage({ searchParams }: Props) {
+// Parte que depende do endereço (?categoria=...&ordem=...): fica dentro do Suspense
+async function LojaConteudo({ searchParams }: Props) {
   const { categoria = "todos", ordem = "nome" } = await searchParams;
 
   const activeCategory =
@@ -62,16 +64,7 @@ export default async function LojaPage({ searchParams }: Props) {
     "inline-flex min-h-11 items-center whitespace-nowrap rounded-full border px-5 font-mono text-label uppercase tracking-widest transition-colors";
 
   return (
-    <main id="conteudo" className="px-4 pb-24 pt-12 md:px-8 md:pt-20">
-      <header className="mb-10">
-        <p className="font-mono text-label uppercase tracking-widest text-muted">
-          ( Loja )
-        </p>
-        <h1 className="mt-3 font-display text-h1 leading-[0.9] tracking-tight">
-          Todas as <em className="font-serif font-normal">peças</em>
-        </h1>
-      </header>
-
+    <>
       <div className="mb-10 flex flex-col gap-6 border-y border-ink/10 py-4 md:flex-row md:items-center md:justify-between">
         <nav aria-label="Categorias">
           <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
@@ -150,6 +143,34 @@ export default async function LojaPage({ searchParams }: Props) {
           Nenhuma peça encontrada nesta categoria.
         </p>
       )}
+    </>
+  );
+}
+
+export default function LojaPage({ searchParams }: Props) {
+  return (
+    <main id="conteudo" className="px-4 pb-24 pt-12 md:px-8 md:pt-20">
+      <header className="mb-10">
+        <p className="font-mono text-label uppercase tracking-widest text-muted">
+          ( Loja )
+        </p>
+        <h1 className="mt-3 font-display text-h1 leading-[0.9] tracking-tight">
+          Todas as <em className="font-serif font-normal">peças</em>
+        </h1>
+      </header>
+
+      <Suspense
+        fallback={
+          <p
+            role="status"
+            className="min-h-[60vh] font-mono text-label uppercase tracking-widest text-muted"
+          >
+            Carregando peças…
+          </p>
+        }
+      >
+        <LojaConteudo searchParams={searchParams} />
+      </Suspense>
     </main>
   );
 }
