@@ -10,6 +10,8 @@ import { Header } from "@/components/layout/Header";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Footer } from "@/components/layout/Footer";
+// junto dos outros imports
+import AnnouncementBar from "@/components/layout/AnnouncementBar";
 
 // next/font baixa e hospeda as fontes no próprio site (sem pedir ao Google em cada visita)
 const display = Bricolage_Grotesque({
@@ -71,6 +73,7 @@ export default function RootLayout({
           >
             Pular para o conteúdo
           </a>
+          <AnnouncementBar />
           <Header />
           {children}
           <Footer />

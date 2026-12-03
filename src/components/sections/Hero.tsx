@@ -25,7 +25,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-bone px-4 pb-8 pt-6 md:justify-between md:px-8"
+      className="relative isolate flex min-h-[calc(100svh-6.25rem)] flex-col overflow-hidden bg-bone px-4 pb-8 pt-6 md:justify-between md:px-8"
     >
       {/* Foto de fundo: a larga só em telas deitadas (landscape) a partir de 768px;
           todo o resto (celular e tablet em pé) usa a vertical */}

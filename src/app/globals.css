@@ -134,3 +134,23 @@ body:has(dialog[open]) {
 .site-footer :focus-visible {
   outline-color: currentColor;
 }
+
+/* Reveal de texto no scroll: só onde o navegador suporta e o movimento é permitido.
+   Fora disso o texto fica 100% visível, sem efeito. */
+@keyframes reveal-word {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-word {
+      animation: reveal-word linear both;
+      animation-timeline: view();
+      animation-range: cover 5% cover 40%;
+    }
+  }
+}

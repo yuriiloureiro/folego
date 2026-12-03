@@ -7,7 +7,10 @@ export async function NewArrivals() {
   const products = await getProducts(12);
 
   return (
-    <section aria-labelledby="novidades-title" className="py-20 md:py-32">
+    <section
+      aria-labelledby="novidades-title"
+      className="pb-12 pt-16 md:pb-16 md:pt-24"
+    >
       <div className="mb-10 flex items-end justify-between gap-6 px-4 md:px-8">
         <div>
           <p className="font-mono text-label uppercase tracking-widest text-muted">
