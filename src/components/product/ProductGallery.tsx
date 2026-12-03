@@ -32,7 +32,7 @@ export function ProductGallery({ images, title, number }: Props) {
                 src={image.url}
                 alt={image.altText ?? title}
                 fill
-                priority={i === 0}
+                preload={i === 0}
                 sizes={
                   i === 0
                     ? "(min-width: 768px) 55vw, 88vw"
