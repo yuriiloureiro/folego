@@ -72,6 +72,9 @@ export default function MarcaPage() {
               alt="Mulher ajustando a pochete preta na cintura enquanto caminha pela trilha ao pôr do sol"
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
+              // É a maior imagem da primeira dobra: carrega logo, sem lazy loading
+              preload
+              fetchPriority="high"
               className="object-cover"
             />
           </div>

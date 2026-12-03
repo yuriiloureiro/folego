@@ -74,11 +74,18 @@ body:has(dialog[open]) {
 }
 
 /* Wordmark que "respira": largura e peso da fonte variam devagar.
-   O estado base é o final da animação, para quem pede menos movimento. */
+   O estado base é o final da animação, para quem pede menos movimento.
+   contain: layout mantém o recálculo de layout dentro do próprio wordmark. */
 .breathe {
+  contain: layout;
   font-stretch: 100%;
   font-weight: 700;
-  animation: breathe 6s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .breathe {
+    animation: breathe 6s ease-in-out infinite alternate;
+  }
 }
 
 @keyframes breathe {
@@ -136,10 +143,11 @@ body:has(dialog[open]) {
 }
 
 /* Reveal de texto no scroll: só onde o navegador suporta e o movimento é permitido.
-   Fora disso o texto fica 100% visível, sem efeito. */
+   Fora disso o texto fica 100% visível, sem efeito.
+   Começa em 0.5 para manter contraste mínimo de 3:1 (texto grande, WCAG AA). */
 @keyframes reveal-word {
   from {
-    opacity: 0.16;
+    opacity: 0.5;
   }
   to {
     opacity: 1;

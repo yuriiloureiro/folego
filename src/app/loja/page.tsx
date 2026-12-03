@@ -128,12 +128,16 @@ async function LojaConteudo({ searchParams }: Props) {
 
       {products.length > 0 ? (
         <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
-          {products.map((product) => (
+          {products.map((product, i) => (
             <li key={product.id}>
               <ProductCard
                 product={product}
                 index={all.findIndex((p) => p.id === product.id)}
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                // As 4 primeiras ficam na primeira dobra: carregam com prioridade
+                priority={i < 2}
+                // A página só tem o h1; os cards são títulos de nível 2
+                headingLevel="h2"
               />
             </li>
           ))}
@@ -144,6 +148,30 @@ async function LojaConteudo({ searchParams }: Props) {
         </p>
       )}
     </>
+  );
+}
+
+// Esqueleto com a mesma estrutura da lista: a página não "pula" quando os dados chegam
+function LojaEsqueleto() {
+  return (
+    <div aria-busy="true">
+      <p role="status" className="sr-only">
+        Carregando peças…
+      </p>
+      <div aria-hidden className="mb-10 h-[9.25rem] md:h-[4.875rem]" />
+      <div aria-hidden className="mb-6 h-4" />
+      <ul
+        aria-hidden
+        className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4"
+      >
+        {Array.from({ length: 8 }, (_, i) => (
+          <li key={i}>
+            <div className="aspect-[4/5] bg-ink/[0.06]" />
+            <div className="mt-3 h-20" />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -159,16 +187,7 @@ export default function LojaPage({ searchParams }: Props) {
         </h1>
       </header>
 
-      <Suspense
-        fallback={
-          <p
-            role="status"
-            className="min-h-[60vh] font-mono text-label uppercase tracking-widest text-muted"
-          >
-            Carregando peças…
-          </p>
-        }
-      >
+      <Suspense fallback={<LojaEsqueleto />}>
         <LojaConteudo searchParams={searchParams} />
       </Suspense>
     </main>

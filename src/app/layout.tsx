@@ -28,21 +28,21 @@ const sans = Instrument_Sans({
   display: "swap",
 });
 
-// Só o itálico, usado em 1 ou 2 palavras de destaque. Sem preload: não é crítica.
+// Só o itálico, usado em 1 ou 2 palavras de destaque. Aparece nos títulos da primeira dobra,
+// então carrega junto com a página (evita o texto "pular" quando a fonte chega).
 const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: "italic",
   variable: "--font-instrument-serif",
   display: "swap",
-  preload: false,
 });
 
+// Usada em rótulos, preços e filtros: também fica na primeira dobra.
 const mono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
   display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
