@@ -5,6 +5,7 @@ import PorMovimento from "@/components/sections/PorMovimento";
 import ManifestoReveal from "@/components/sections/ManifestoReveal";
 import { PausaRespiro } from "@/components/sections/PausaRespiro";
 import { PecaDestaque } from "@/components/sections/PecaDestaque";
+import { Lookbook } from "@/components/sections/Lookbook";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <PecaDestaque />
       <PausaRespiro />
       <ManifestoReveal />
+      <Lookbook />
     </main>
   );
 }

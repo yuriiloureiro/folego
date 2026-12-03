@@ -23,7 +23,7 @@ export default function ManifestoReveal() {
   return (
     <section
       aria-labelledby="manifesto-titulo"
-      className="px-4 pb-20 pt-12 md:px-8 md:pb-28 md:pt-16"
+      className="px-4 pb-12 pt-12 md:px-8 md:pb-16 md:pt-16"
     >
       <h2
         id="manifesto-titulo"
