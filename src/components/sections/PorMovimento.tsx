@@ -8,19 +8,19 @@ const MOVIMENTOS = [
   {
     titulo: "Corrida",
     texto: "Leves, para acompanhar a passada",
-    href: "/loja?movimento=corrida",
+    href: "/loja?categoria=corrida",
     imagem: corrida,
   },
   {
     titulo: "Treino",
     texto: "Liberdade para se mover",
-    href: "/loja?movimento=treino",
+    href: "/loja?categoria=treino",
     imagem: treino,
   },
   {
     titulo: "Recuperação",
     texto: "Conforto para o depois",
-    href: "/loja?movimento=recuperacao",
+    href: "/loja?categoria=recuperacao",
     imagem: recuperacao,
   },
 ];
