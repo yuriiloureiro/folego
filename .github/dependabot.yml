@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      # Atualizações pequenas e de correção vêm juntas em um só pedido
+      menores:
+        update-types: ["minor", "patch"]
