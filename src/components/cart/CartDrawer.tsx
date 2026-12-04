@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { formatPrice } from "@/lib/format";
 import { useCart } from "./CartProvider";
+import { FreeShippingBar } from "./FreeShippingBar";
 
 const MAX_QUANTITY = 10; // mesmo limite validado no servidor
 
@@ -54,6 +55,14 @@ export function CartDrawer() {
             Fechar
           </button>
         </div>
+
+        {/* Barra de frete grátis (só quando há itens) */}
+        {cart && lines.length > 0 && (
+          <FreeShippingBar
+            subtotal={Number(cart.cost.subtotalAmount.amount)}
+            currency={cart.cost.subtotalAmount.currencyCode}
+          />
+        )}
 
         {/* Conteúdo */}
         {lines.length === 0 ? (
@@ -199,7 +208,8 @@ export function CartDrawer() {
               </span>
             </div>
             <p className="font-mono text-label text-muted">
-              Frete e impostos calculados no checkout.
+              Frete grátis a partir de R$ 399. Impostos e frete calculados no
+              checkout.
             </p>
             <a
               href={cart.checkoutUrl}
