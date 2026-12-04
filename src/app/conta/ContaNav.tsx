@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// Etapa 4c acrescenta "Pedidos"; a 4d acrescenta "Endereços".
+// Etapa 4c acrescenta "Pedidos" entre Resumo e Endereços.
 const ITENS = [
   { href: "/conta", label: "Resumo", exato: true },
+  { href: "/conta/enderecos", label: "Endereços", exato: false },
   { href: "/conta/dados", label: "Dados", exato: false },
 ];
 

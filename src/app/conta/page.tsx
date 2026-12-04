@@ -105,6 +105,13 @@ async function Resumo() {
               Nenhum endereço cadastrado.
             </p>
           )}
+          <Link
+            href="/conta/enderecos"
+            prefetch={false}
+            className="mt-4 inline-flex min-h-11 items-center font-mono text-label uppercase tracking-widest underline underline-offset-4"
+          >
+            Gerenciar
+          </Link>
         </section>
 
         <section aria-labelledby="r-pedido" className={bloco}>
