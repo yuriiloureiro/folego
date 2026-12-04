@@ -2,7 +2,15 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { getProducts } from "@/lib/shopify/products";
 
-const ROTAS = ["", "/loja", "/colecoes", "/marca", "/ajuda"];
+const ROTAS = [
+  "",
+  "/loja",
+  "/colecoes",
+  "/marca",
+  "/ajuda",
+  "/privacidade",
+  "/termos",
+];
 
 // As páginas de produto entram sozinhas, direto da Shopify
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -12,6 +12,8 @@ const columns = [
     links: [
       { label: "Sobre a Fôlego", href: "/marca" },
       { label: "Ajuda", href: "/ajuda" },
+      { label: "Privacidade", href: "/privacidade" },
+      { label: "Termos", href: "/termos" },
     ],
   },
 ] as const;
