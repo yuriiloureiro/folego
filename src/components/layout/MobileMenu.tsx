@@ -73,6 +73,19 @@ export function MobileMenu() {
                   Busca
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/conta"
+                  prefetch={false}
+                  onClick={close}
+                  className="flex min-h-11 items-baseline gap-4 py-2 font-display text-h1 leading-none tracking-tight"
+                >
+                  <span className="font-mono text-label tracking-widest text-stone">
+                    06
+                  </span>
+                  Conta
+                </Link>
+              </li>
             </ul>
           </nav>
 

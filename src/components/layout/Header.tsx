@@ -35,13 +35,21 @@ export function Header() {
           FÔLEGO
         </Link>
 
-        {/* Direita: busca (desktop) e carrinho */}
+        {/* Direita: busca e conta (desktop) e carrinho */}
         <div className="flex items-center justify-end gap-6">
           <Link
             href="/busca"
             className="hidden min-h-11 items-center font-mono text-label uppercase tracking-widest underline-offset-4 hover:underline md:inline-flex"
           >
             Busca
+          </Link>
+          {/* prefetch desligado: é área privada, não vale pré-carregar */}
+          <Link
+            href="/conta"
+            prefetch={false}
+            className="hidden min-h-11 items-center font-mono text-label uppercase tracking-widest underline-offset-4 hover:underline md:inline-flex"
+          >
+            Conta
           </Link>
           <CartButton />
         </div>
