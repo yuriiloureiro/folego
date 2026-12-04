@@ -35,8 +35,10 @@ export function Hero() {
           srcSet={desktop}
         />
         <source srcSet={mobile} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
+          // Foto de fundo decorativa: o H1 já diz o que a seção comunica.
+          // Fica antes do spread: se `img` trouxer um alt próprio, ele prevalece.
+          alt=""
           {...img}
           // Na foto larga, ancora perto do topo: o rosto nunca é cortado
           className="h-full w-full object-cover object-[65%_center] md:landscape:object-[90%_10%]"
