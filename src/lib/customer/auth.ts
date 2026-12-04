@@ -2,6 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { COOKIES } from "./session";
+import { CustomerAuthError } from "./api";
 
 /**
  * Chame no INÍCIO de toda página ou ação da área do cliente.
@@ -19,6 +20,26 @@ export async function requireAccessToken(next = "/conta"): Promise<string> {
       ? `/conta/atualizar?next=${destino}`
       : `/conta/entrar?next=${destino}`,
   );
+}
+
+/**
+ * Para páginas: confere a sessão e executa a busca de dados.
+ * Se a Shopify recusar o token (401), manda renovar e volta para a mesma página.
+ * (Não use dentro de try/catch: o redirect do Next funciona lançando uma exceção.)
+ */
+export async function comSessao<T>(
+  next: string,
+  buscar: (accessToken: string) => Promise<T>,
+): Promise<T> {
+  const accessToken = await requireAccessToken(next);
+  try {
+    return await buscar(accessToken);
+  } catch (e) {
+    if (e instanceof CustomerAuthError) {
+      redirect(`/conta/atualizar?next=${encodeURIComponent(next)}`);
+    }
+    throw e;
+  }
 }
 
 /** Só para o cabeçalho decidir entre "Entrar" e "Minha conta". Não valida o token. */

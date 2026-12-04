@@ -57,7 +57,7 @@ export async function customerFetch<T>({
     cache: "no-store", // dado pessoal: nunca fica em cache compartilhado
   });
 
-  if (res.status === 401 || res.status === 403) {
+  if (res.status === 401) {
     throw new CustomerAuthError(`Customer Account API respondeu ${res.status}`);
   }
   if (!res.ok) throw new Error(`Customer Account API respondeu ${res.status}`);
